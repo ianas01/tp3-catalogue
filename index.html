@@ -8,15 +8,32 @@
 
 <body>
     <main id="app">
-        <h2>{{titre}}</h2>
-
+        <h1>{{titre}}</h1>
+        <div class="grille">
+            <article v-for="p in produits" :key="p.id" class="carte">
+                <h2>{{ p.nom }}</h2>
+                <p>{{ p.categorie }}</p>
+                <p class="prix">{{ p.prix }} DH</p>
+            </article>
+        </div>
     </main>
     <script>
         Vue.createApp({
 
             data() {
                 return {
-                    titre: 'TP3'
+                    titre: 'TP3',
+                    produits: [
+                        { id: 1, nom: 'Clavier mécanique', categorie: 'Informatique', prix: 450, stock: 120 },
+                        { id: 2, nom: 'Casque audio', categorie: 'Audio', prix: 600, stock: 0 },
+                        { id: 3, nom: 'Souris sans fil', categorie: 'Informatique', prix: 220, stock: 18 },
+                        { id: 4, nom: 'Écran 24 pouces', categorie: 'Informatique', prix: 1650, stock: 5 },
+                        { id: 5, nom: 'Enceinte Bluetooth', categorie: 'Audio', prix: 380, stock: 9 },
+                        { id: 6, nom: 'Microphone USB', categorie: 'Audio', prix: 520, stock: 0 },
+                        { id: 7, nom: 'Tapis de souris XXL', categorie: 'Accessoires', prix: 110, stock: 25 },
+                        { id: 8, nom: 'Hub USB-C 6 ports', categorie: 'Accessoires', prix: 290, stock: 7 },
+                        { id: 9, nom: 'Support ordinateur portable', categorie: 'Accessoires', prix: 190, stock: 14 },
+                    ]
                 }
             }
         }).mount('#app');
